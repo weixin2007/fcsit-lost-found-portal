@@ -107,11 +107,11 @@ function renderGrid() {
     const action = it.status === "Unclaimed"
       ? `<button class="btn btn--primary btn--sm" type="button" data-claim="${it.id}">${it.type === "exchange" ? "Request item" : "Claim item"}</button>`
       : `<span class="ticket__id">${it.id}</span>`;
-    return `<article class="ticket" style="--tint:${T.tint};--pin:${T.pin};animation-delay:${i * 40}ms">
+    return `<article class="ticket is-${it.type}" style="--tint:${T.tint};--pin:${T.pin};animation-delay:${i * 40}ms">
       <span class="ticket__pin" aria-hidden="true"></span>
       <div class="ticket__art">${ART.item(it.art)}<span class="chip chip--${T.chip}">${T.label}</span><span class="note">${note}</span></div>
       <div class="ticket__body">
-        <h3>${esc(it.title)}</h3>
+        <h3><span class="item-name">${esc(it.title)}</span></h3>
         <p class="meta">${ART.icon("pin")}${esc(it.loc)}</p>
         <p class="meta">${ART.icon("cal")}${it.date} · ${esc(it.cat)}</p>
         <p class="desc">${esc(it.desc)}</p>

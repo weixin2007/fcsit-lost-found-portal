@@ -184,10 +184,21 @@ img, svg { display: block; }
 .ticket__art .art { width: 112px; height: 112px; transition: transform .3s; }
 .ticket:hover .ticket__art .art { animation: wiggle .55s ease-in-out; }
 @keyframes wiggle { 25% { transform: rotate(-8deg) scale(1.05); } 60% { transform: rotate(6deg) scale(1.05); } }
-.ticket__art .chip { position: absolute; top: 14px; left: 14px; }
+.ticket__art .chip { position: absolute; top: 14px; left: 14px; font-size: 13.5px; padding: 6px 13px; }
 .note { position: absolute; right: 14px; bottom: 6px; font-family: var(--f-hand); font-weight: 600; font-size: 22px; line-height: 1; color: var(--ink); transform: rotate(-5deg); }
 .ticket__body { padding: 18px 20px 6px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.ticket__body h3 { font-size: 21px; }
+.ticket__body h3 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+.item-name {
+  display: inline;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: linear-gradient(transparent 50%, var(--hl, var(--sun)) 50%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.ticket.is-lost { --hl: #FFB8C6; }
+.ticket.is-found { --hl: #A8F0DB; }
+.ticket.is-exchange { --hl: #FFE082; }
 .meta { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
 .meta .ico { width: 16px; height: 16px; color: var(--violet-d); }
 .desc { font-size: 15px; margin-top: 4px; }
