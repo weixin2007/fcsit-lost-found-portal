@@ -1,0 +1,43 @@
+/* ===== Sticker Noticeboard — design tokens ===== */
+:root {
+  --paper: #FBF7FF;
+  --dot: #E7DBFF;
+  --ink: #2A1B4A;
+  --violet: #7C5CFF;
+  --violet-d: #5B3FD9;
+  --mint: #37D6AA;
+  --sun: #FFC94D;
+  --rose: #FF8FA3;
+  --card: #FFFFFF;
+  --muted: #6B5B8A;
+
+  /* flat tints for ticket art panels */
+  --mint-t: #DDF8EF;
+  --sun-t: #FFF1CC;
+  --rose-t: #FFE3E9;
+  --violet-t: #EEE8FF;
+
+  --r-card: 20px;
+  --r-btn: 14px;
+  --r-chip: 999px;
+  --r-input: 14px;
+  --bw: 2.5px;
+  --line: var(--bw) solid var(--ink);
+  --shadow: 5px 5px 0 rgba(42, 27, 74, .14);
+  --shadow-lg: 8px 8px 0 rgba(42, 27, 74, .16);
+  --shadow-sm: 2px 2px 0 rgba(42, 27, 74, .14);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  --f-display: "Baloo 2", "Trebuchet MS", sans-serif;
+  --f-body: "Nunito", "Trebuchet MS", sans-serif;
+  --f-hand: "Caveat", "Comic Sans MS", cursive;
+
+  /* page-level, overridden per look */
+  --bg: var(--paper);
+  --bg-dot: var(--dot);
+  --on-bg: var(--ink);
+  --on-bg-muted: var(--muted);
+  --accent-hand: var(--violet-d);
+}

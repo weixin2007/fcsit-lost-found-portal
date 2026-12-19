@@ -1,95 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="c">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FCSIT Lost &amp; Found and Item Exchange Portal</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Caveat:wght@600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="main.css" />
 </head>
 <body>
-<header>
-  <div class="brand">
-    <div class="brand-badge">FCSIT · UM</div>
-    <div>
-      <h1>FCSIT Lost &amp; Found and Item Exchange Portal</h1>
-      <p>Interactive Functional Prototype · Group SAD GUYS</p>
+<a class="skip" href="#catalogue">Skip to catalogue</a>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="logo" href="#top">
+      <span class="logo__badge">FCSIT · UM</span>
+      <span class="logo__text">Lost &amp; Found<small>+ Item Exchange · Group SAD GUYS</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#how">How claiming works</a>
+      <a href="#desk">Your desk</a>
+    </nav>
+    <div class="topbar__actions">
+      <button class="btn btn--icon" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on"></button>
+      <button class="btn btn--primary" type="button" data-open="post"><span data-icon="plus"></span><span class="hide-xs">Post item</span></button>
     </div>
-  </div>
-  <div class="header-actions">
-    <div class="role-switch" title="Switch demo role">
-      <button class="role-btn active" onclick="setRole('student')">Student</button>
-      <button class="role-btn" onclick="setRole('admin')">Office Staff</button>
-      <button class="role-btn" onclick="setRole('principal')">Principal</button>
-    </div>
-    <button class="btn btn-white" onclick="openListingModal()">+ Post Item</button>
   </div>
 </header>
 
-<nav class="tabs" id="navTabs"></nav>
-<main id="appMain"></main>
+<main id="top">
+  <!-- HERO: asymmetric 7 / 5 -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">psst... lost something at FCSIT?</span>
+        <h1>Lost it on campus? <span class="hl">Find it</span> here.</h1>
+        <p class="hero__lede">Report it, search the catalogue, claim it with proof, or pass your old textbooks and lab kits on to juniors.</p>
+        <form class="search" id="heroSearch" role="search">
+          <label class="sr" for="heroQ">Search items</label>
+          <input class="input" id="heroQ" placeholder="Try calculator, Block B or Arduino" autocomplete="off" />
+          <button class="btn btn--primary" type="submit"><span data-icon="search"></span><span class="hide-xs">Search</span></button>
+        </form>
+        <div class="quick">
+          <span class="hand">quick picks:</span>
+          <button class="chip chip--btn" type="button" data-q="calculator">calculator</button>
+          <button class="chip chip--btn" type="button" data-q="keys">keys</button>
+          <button class="chip chip--btn" type="button" data-q="Arduino">Arduino</button>
+          <button class="chip chip--btn" type="button" data-q="textbook">textbooks</button>
+        </div>
+      </div>
 
-<div class="modal-backdrop" id="listingModal">
+      <div class="board" aria-label="Latest found items">
+        <span class="board__label">latest found</span>
+        <div id="miniStack"></div>
+        <div class="peek-loupe" aria-hidden="true" data-mascot="loupe"></div>
+        <div class="board-umi bob" aria-hidden="true" data-mascot="umi"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="section" id="catalogue">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">the noticeboard</span>
+        <h2>Everything on the board</h2>
+        <p>Lost, found and up-for-grabs items around FCSIT. Pinned by students and staff, checked by the office.</p>
+        <div class="perch" aria-hidden="true" data-mascot="bindy"></div>
+      </div>
+      <div class="filters">
+        <label class="sr" for="fSearch">Search</label>
+        <input class="input" id="fSearch" placeholder="Search items, places or keywords" autocomplete="off" />
+        <label class="sr" for="fType">Type</label>
+        <select class="select" id="fType">
+          <option value="">All types</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+          <option value="exchange">Item exchange</option>
+        </select>
+        <label class="sr" for="fCat">Category</label>
+        <select class="select" id="fCat">
+          <option value="">All categories</option>
+          <option>Electronics</option>
+          <option>Student ID / Cards</option>
+          <option>Accessories / Keys</option>
+          <option>Textbooks</option>
+          <option>Lab Kits / Components</option>
+        </select>
+        <label class="sr" for="fStatus">Status</label>
+        <select class="select" id="fStatus">
+          <option value="">All statuses</option>
+          <option>Unclaimed</option>
+          <option>Claim Under Review</option>
+          <option>Returned</option>
+          <option>Archived</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- FULL-BLEED BAND -->
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">no more "is this yours?" in 5 group chats</span>
+        <h2>How claiming works</h2>
+        <p>Every claim is checked by FCSIT office staff before anything changes hands.</p>
+        <div class="perch" aria-hidden="true" data-mascot="kiko"></div>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__n">1</span><h3>Spot it</h3><p>Search or filter the board by keyword, category, location or status.</p><span class="hand">easy</span></li>
+        <li class="step"><span class="step__n">2</span><h3>Claim with proof</h3><p>Send your matric number plus a detail only the owner knows: a sticker, a scratch, a folder name.</p></li>
+        <li class="step"><span class="step__n">3</span><h3>Office checks it</h3><p>Your claim goes Pending Review, then Approved or Rejected by Office Staff.</p></li>
+        <li class="step"><span class="step__n">4</span><h3>Collect and close</h3><p>Pick it up, the item is marked Returned and archived. The board stays tidy.</p><span class="hand">done!</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- DESK -->
+  <section class="section section--quiet" id="desk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">behind the board</span>
+        <h2>Your desk</h2>
+        <p>Switch role to see what students, office staff and the Principal each get.</p>
+        <div class="perch" aria-hidden="true" data-mascot="umi"></div>
+      </div>
+      <div class="desk-bar">
+        <div class="seg" role="group" aria-label="Demo role" id="roleSeg">
+          <button type="button" data-role="student" aria-pressed="true">Student</button>
+          <button type="button" data-role="admin" aria-pressed="false">Office Staff</button>
+          <button type="button" data-role="principal" aria-pressed="false">Principal</button>
+        </div>
+        <div class="tabs" id="tabs"></div>
+      </div>
+      <div id="deskPanel"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>FCSIT Lost &amp; Found and Item Exchange Portal · WIA2006 interactive prototype</span>
+    <span>Group SAD GUYS · Universiti Malaya</span>
+  </div>
+</footer>
+
+<!-- Post listing -->
+<div class="modal-bg" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
   <div class="modal">
-    <h2>Submit New Item Listing</h2>
-    <div class="form-group">
-      <label>Listing Type</label>
-      <select id="newType">
-        <option value="found">Found Item</option>
-        <option value="lost">Lost Item</option>
-        <option value="exchange">Item Exchange / Donation</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Item Title</label>
-      <input id="newTitle" placeholder="e.g., Casio fx-570EX Scientific Calculator" />
-    </div>
-    <div class="form-group">
-      <label>Category</label>
-      <select id="newCat">
-        <option>Electronics</option>
-        <option>Student ID / Cards</option>
-        <option>Accessories / Keys</option>
-        <option>Textbooks</option>
-        <option>Lab Kits / Components</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Last Seen / Holding Location</label>
-      <input id="newLoc" placeholder="e.g., Block A, Makmal Komputer 2 / Security Booth" />
-    </div>
-    <div class="form-group">
-      <label>Description &amp; Condition</label>
-      <textarea id="newDesc" placeholder="Describe color, stickers, condition, or pickup instructions..."></textarea>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
-      <button class="btn btn-primary" onclick="submitListing()">Submit Listing</button>
+    <div class="modal__mascot" data-mascot="umi" aria-hidden="true"></div>
+    <span class="hand">pin something new</span>
+    <h2 id="postTitle">New listing</h2>
+    <div class="field"><label for="newType">Listing type</label>
+      <select class="select" id="newType">
+        <option value="found">Found item</option>
+        <option value="lost">Lost item</option>
+        <option value="exchange">Item exchange / donation</option>
+      </select></div>
+    <div class="field"><label for="newTitle">Item title</label><input class="input" id="newTitle" placeholder="e.g. Casio fx-570EX Scientific Calculator" /></div>
+    <div class="field"><label for="newCat">Category</label>
+      <select class="select" id="newCat">
+        <option>Electronics</option><option>Student ID / Cards</option><option>Accessories / Keys</option><option>Textbooks</option><option>Lab Kits / Components</option>
+      </select></div>
+    <div class="field"><label for="newLoc">Last seen / holding location</label><input class="input" id="newLoc" placeholder="e.g. Block A, Makmal Komputer 2 / Security Booth" /></div>
+    <div class="field"><label for="newDesc">Description and condition</label><textarea class="textarea" id="newDesc" placeholder="Colour, stickers, condition or pickup instructions"></textarea></div>
+    <div class="modal__actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn--primary" type="button" id="postSubmit">Pin it</button>
     </div>
   </div>
 </div>
 
-<div class="modal-backdrop" id="claimModal">
+<!-- Claim -->
+<div class="modal-bg" id="claimModal" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
   <div class="modal">
-    <h2 id="claimModalTitle">Submit Ownership Claim</h2>
-    <p id="claimItemInfo" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
-    <div class="form-group">
-      <label>Your Matric Number</label>
-      <input id="claimMatric" value="25063594/1" />
-    </div>
-    <div class="form-group">
-      <label>Proof of Ownership / Request Note</label>
-      <textarea id="claimProof" placeholder="Describe unique marks, serial number, lockscreen, or preferred pickup time..."></textarea>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
-      <button class="btn btn-primary" onclick="submitClaim()">Submit Request</button>
+    <div class="modal__mascot" data-mascot="kiko" aria-hidden="true"></div>
+    <span class="hand">prove it's yours</span>
+    <h2 id="claimTitle">Submit ownership claim</h2>
+    <p id="claimInfo" class="meta" style="margin-top:6px"></p>
+    <div class="field"><label for="claimMatric">Your matric number</label><input class="input" id="claimMatric" value="25063594/1" /></div>
+    <div class="field"><label for="claimProof">Proof of ownership / request note</label><textarea class="textarea" id="claimProof" placeholder="Unique marks, serial number, lockscreen, or preferred pickup time"></textarea></div>
+    <div class="modal__actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn--primary" type="button" id="claimSubmit">Send claim</button>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js"></script>
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
