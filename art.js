@@ -1,5 +1,3 @@
-/* Hand-drawn style inline SVG art: 4 mascots, 12 item cartoons, line icons, cursors.
-   Rules: 2.5px ink outline, 2 flat fills + blush dot, dot eyes, no gradients, no shading. */
 (function () {
   const INK = "#2A1B4A", V = "#7C5CFF", M = "#37D6AA", SU = "#FFC94D", R = "#FF8FA3", W = "#FFFFFF", P = "#FBF7FF";
   const st = `stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -12,7 +10,7 @@
       `<circle cx="${x - 11.5 * s}" cy="${y + 5 * s}" r="${3 * s}" fill="${blush}"/>` +
       `<circle cx="${x + 11.5 * s}" cy="${y + 5 * s}" r="${3 * s}" fill="${blush}"/>`;
   }
-  // thick coloured strap with ink outline (double stroke)
+
   const strap = (d, color, w = 6) =>
     `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/>` +
     `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -20,7 +18,6 @@
   const wrap = (vb, inner, label, cls = "art") =>
     `<svg class="${cls}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${inner}</svg>`;
 
-  /* ---------------- ITEM CARTOONS (viewBox 0 0 120 120) ---------------- */
   const items = {
     card: [`<rect x="14" y="30" width="92" height="62" rx="10" fill="${W}" ${st}/>
       <path d="M24 30 h72 a10 10 0 0 1 10 10 v8 h-92 v-8 a10 10 0 0 1 10 -10z" fill="${V}" ${st}/>
@@ -90,7 +87,6 @@
       ${face(58, 78, 1)}`, "Item tag"],
   };
 
-  /* ---------------- MASCOTS (viewBox 0 0 150 170) ---------------- */
   const mascots = {
     loupe: [`${strap("M94 94 L124 128", V, 12)}
       <path d="M52 104 l-8 26 h-13" fill="none" ${st}/>
@@ -126,7 +122,6 @@
       ${face(75, 62, 1.15, W)}`, "Umi the umbrella"],
   };
 
-  /* ---------------- LINE ICONS ---------------- */
   const ic = (d, label = "") =>
     `<svg class="ico" viewBox="0 0 24 24" aria-hidden="${label ? "false" : "true"}" ${label ? `role="img" aria-label="${label}"` : ""} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const icons = {
@@ -142,7 +137,6 @@
     arrow: ic(`<path d="M5 12h13M13 6l6 6-6 6"/>`),
   };
 
-  /* ---------------- CURSORS (one pair per look) ---------------- */
   const cur = (svg, x, y, fallback) =>
     `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${x} ${y}, ${fallback}`;
   const pin = (fill) => `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M4 28 L13 19" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="13" r="9" fill="${fill}" stroke="${INK}" stroke-width="2.5"/><circle cx="16" cy="10" r="2.4" fill="${W}"/></svg>`;

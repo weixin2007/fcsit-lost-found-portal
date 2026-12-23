@@ -1,4 +1,3 @@
-/* ===== Sticker Noticeboard — design tokens ===== */
 :root {
   --paper: #FBF7FF;
   --dot: #E7DBFF;
@@ -11,7 +10,6 @@
   --card: #FFFFFF;
   --muted: #6B5B8A;
 
-  /* flat tints for ticket art panels */
   --mint-t: #DDF8EF;
   --sun-t: #FFF1CC;
   --rose-t: #FFE3E9;
@@ -34,7 +32,6 @@
   --f-body: "Nunito", "Trebuchet MS", sans-serif;
   --f-hand: "Caveat", "Comic Sans MS", cursive;
 
-  /* page-level, overridden per look */
   --bg: var(--paper);
   --bg-dot: var(--dot);
   --on-bg: var(--ink);

@@ -1,4 +1,3 @@
-/* ===== Data (unchanged content from the live prototype) ===== */
 const ITEMS = [
   { id: "ITM-001", type: "found", title: "UM Student Smart Card (Matric)", cat: "Student ID / Cards", loc: "Block A · Lecture Hall 1", date: "2026-12-12", art: "card", status: "Unclaimed", desc: "Found near front row seat after WIA2006 lecture. Held at FCSIT Main Office." },
   { id: "ITM-002", type: "found", title: "Casio fx-570EX Calculator", cat: "Electronics", loc: "Block B · Makmal Komputer 3", date: "2026-12-11", art: "calc", status: "Claim Under Review", desc: "Black calculator with a small blue sticker on the back cover. Stored at Security Booth." },
